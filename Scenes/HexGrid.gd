@@ -1,0 +1,135 @@
+extends Node3D
+class_name HexGrid
+
+@export var tile : PackedScene
+@export var road : PackedScene
+@export var point : PackedScene
+
+var tiles : Dictionary[Vector3, HexTile]
+var roads : Dictionary[Vector3, Road]
+var points : Dictionary[Vector3, Point]
+var directions := [Vector3(1, -1, 0), Vector3(1, 0, -1), Vector3(0, 1, -1), Vector3(0, -1, 1), Vector3(-1, 1, 0), Vector3(-1, 0, 1)]
+var counter_clockwise_directions := [Vector3(-1, 1, 0), Vector3(0, 1, -1), Vector3(1, 0, -1), Vector3(1, -1, 0), Vector3(0, -1, 1), Vector3(-1, 0, 1)]
+var previous_neighbour : Vector3
+var game_state : GameState
+
+var tile_pool : Dictionary[int, int]
+
+var count := 1
+
+func _ready() -> void:
+	game_state = preload("res://Scripts/game_state.tres")
+	populate_board()
+	assign_values()
+	
+	
+func assign_values() -> void:
+	var current_tile := Vector3(0, -2, 2)
+	var next_tile : Vector3
+	var processed_tiles : Array[Vector3] = []
+	var current_direction_index := 0
+	var i := 1
+	while  i <= 19:
+		if current_direction_index < counter_clockwise_directions.size():
+			next_tile = current_tile + counter_clockwise_directions[current_direction_index]
+		else:
+			current_direction_index = -1
+		if (is_playable_tile(next_tile) and !processed_tiles.has(next_tile) or current_tile == Vector3.ZERO):
+			tiles.get(current_tile).set_text(game_state.type.keys()[tiles.get(current_tile).type], str(i))
+			processed_tiles.append(current_tile)
+			current_tile = next_tile 
+			i += 1
+		else:
+			current_direction_index += 1
+
+func get_neighbors(tile: Vector3, playable: bool) -> Array[Vector3]:
+	var neighbors : Array[Vector3] = []
+	for d in directions: 
+		if tiles.get(tile + d) and (!playable || get_ring(tile + d) < 3):
+			neighbors.append(tile + d)
+	return neighbors
+	
+func populate_board() -> void:
+	for q in range(-3, 4):
+		for r in range(-3, 4):
+			for s in range(-3, 4): 
+				if q + r + s == 0:
+					add_tile(Vector3(q, r, s))
+
+func add_tile(coords: Vector3) -> void: 
+	
+	var tile1 : HexTile = tile.instantiate()
+	tile1.hex_coordinates = coords
+	add_child(tile1)
+	var tile_position = global_from_cubic(coords)
+	if(get_ring(coords) < 3):
+		print("COUNT: ", count)
+		print(coords)
+		print(rotate_thirty_degrees(coords))
+		count += 1
+	
+	tile1.position = tile_position
+	tiles.get_or_add(coords, tile1)
+	if get_ring(coords) < 3:
+		tile1.type = game_state.pick_tile()
+		tile1.set_type(tile1.type)
+	else: 
+		tile1.set_text("", "")
+		tile1.type = game_state.type.INACTIVE
+		tile1.visible = false
+	
+	for d in directions:
+		var neighbor_tile : Vector3 = coords + d
+		if is_playable_tile(coords) or is_playable_tile(neighbor_tile):
+			add_road(coords, d, tile_position)
+			for o in directions: 
+				var other_neighbor : Vector3 = coords + o
+				if is_neighbouring_tile(neighbor_tile, other_neighbor) and tiles.get(other_neighbor):
+					add_point(coords, neighbor_tile, other_neighbor)
+					
+func add_road(coordinates: Vector3, direction: Vector3, tile_position: Vector3) -> void: 
+	var neighbour = coordinates + direction
+	var auxTile = tiles.get(neighbour)
+	var road_position : Vector3 = (global_from_cubic(coordinates) + global_from_cubic(neighbour)) / 2
+	if auxTile and !roads.get(road_position):
+		var road1 : Road = road.instantiate()
+		add_child(road1)
+		road1.tiles = [coordinates, neighbour]
+		roads.get_or_add(road_position, road1)
+		road1.position = road_position
+		road1.look_at(global_from_cubic(coordinates))
+
+func add_point(tile1: Vector3, tile2: Vector3, tile3: Vector3) -> void:
+	var point_position : Vector3 =  (global_from_cubic(tile1) + global_from_cubic(tile2) + global_from_cubic(tile3)) / 3
+	if !points.get(point_position):
+		var point1: Point = point.instantiate()
+		add_child(point1)
+		points.get_or_add(point_position, point1)
+		point1.position = point_position
+		point1.type = point1.types.EMPTY
+
+func global_from_cubic(coords: Vector3) -> Vector3:
+	coords = rotate_thirty_degrees(coords)
+	var u := coords.y / 2.0 - coords.z / 2.0
+	var v := (coords.y + coords.z) * sqrt(3) / 2.0
+	return Vector3(u, 0, v)
+	
+func rotate_thirty_degrees(coords: Vector3) -> Vector3:
+	return Vector3(coords.z + coords.x, coords.x + coords.y, coords.y + coords.z)
+	
+
+func get_ring(coords: Vector3) -> int:
+	return max(abs(coords.x), abs(coords.y), abs(coords.z))
+
+func is_playable_tile(tile : Vector3) -> bool:
+	return abs(tile.x) < 3 and abs(tile.y) < 3 and abs(tile.z) < 3
+
+func is_neighbouring_tile(a: Vector3, b: Vector3) -> bool: 
+	for d in directions:
+		if b == a + d:
+			return true
+	return false
+
+
+func _on_player_buttton_container_player_button_clicked(player: int) -> void:
+	game_state.active_player = player

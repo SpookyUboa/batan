@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://cui1slqmfh40v"]
+
+[ext_resource type="Script" uid="uid://byi5qt6sta2qc" path="res://Scenes/road.gd" id="1_b2mj0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qp187"]
+albedo_color = Color(0.266957, 0.422346, 0.998778, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b2mj0"]
+size = Vector3(0.5, 0.05, 0.08)
+
+[node name="Node3D" type="MeshInstance3D"]
+material_override = SubResource("StandardMaterial3D_qp187")
+mesh = SubResource("BoxMesh_b2mj0")
+script = ExtResource("1_b2mj0")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3 uid="uid://2h3cxvwigsrd"]
+
+[ext_resource type="Script" uid="uid://bukwesh4a37v5" path="res://Scenes/HexGrid.gd" id="1_2wl7v"]
+[ext_resource type="PackedScene" uid="uid://dockf64d1dcvb" path="res://Scenes/HexTile.tscn" id="2_4bvgx"]
+[ext_resource type="PackedScene" uid="uid://cui1slqmfh40v" path="res://Scenes/Road.tscn" id="3_3mbwn"]
+[ext_resource type="PackedScene" uid="uid://bni0gcueldg07" path="res://Scenes/Point.tscn" id="4_jwv4s"]
+[ext_resource type="PackedScene" uid="uid://wayqratq774b" path="res://Scenes/ray_picker_camera.tscn" id="5_lohlh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lohlh"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_kilg5"]
+sky_material = SubResource("ProceduralSkyMaterial_lohlh")
+
+[sub_resource type="Environment" id="Environment_x6js8"]
+background_mode = 2
+sky = SubResource("Sky_kilg5")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="GameScene" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_x6js8")
+
+[node name="Board" type="Node3D" parent="."]
+
+[node name="Tiles" type="Node3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00915921, 0, -0.00832921)
+script = ExtResource("1_2wl7v")
+tile = ExtResource("2_4bvgx")
+road = ExtResource("3_3mbwn")
+point = ExtResource("4_jwv4s")
+
+[node name="RayPickerCamera" parent="." instance=ExtResource("5_lohlh")]
+transform = Transform3D(0.501492, -0.865161, -0.00137017, -0.000440522, -0.00183907, 0.999998, -0.865162, -0.501491, -0.0013034, 0.043, 4.87545, 0)

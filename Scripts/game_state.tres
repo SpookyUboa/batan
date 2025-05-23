@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="GameState" load_steps=8 format=3 uid="uid://xn5nloryhrs2"]
+
+[ext_resource type="Script" uid="uid://ceijo0bmo0vam" path="res://Scripts/GameState.gd" id="1_73g2e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73g2e"]
+albedo_color = Color(0.188235, 0.247059, 1, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp563"]
+albedo_color = Color(0.813258, 0.813258, 0.813258, 1)
+metallic = 0.49
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tj7ex"]
+albedo_color = Color(1, 0.870588, 0.141176, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5e3s"]
+albedo_color = Color(0.0352941, 0.443137, 0.282353, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx6o5"]
+albedo_color = Color(1, 0.137255, 0.0352941, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbsxj"]
+albedo_color = Color(0.278448, 0.139992, 0, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[resource]
+script = ExtResource("1_73g2e")
+player_colors = Array[Material]([SubResource("StandardMaterial3D_73g2e"), SubResource("StandardMaterial3D_gp563"), SubResource("StandardMaterial3D_tj7ex"), SubResource("StandardMaterial3D_s5e3s"), SubResource("StandardMaterial3D_cx6o5"), SubResource("StandardMaterial3D_jbsxj")])
+metadata/_custom_type_script = "uid://ceijo0bmo0vam"

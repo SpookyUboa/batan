@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://2h3cxvwigsrd"]
+
+[ext_resource type="Script" uid="uid://bukwesh4a37v5" path="res://Scenes/HexGrid.gd" id="1_2wl7v"]
+[ext_resource type="PackedScene" uid="uid://dockf64d1dcvb" path="res://Scenes/HexTile.tscn" id="2_4bvgx"]
+
+[node name="GameScene" type="Node3D"]
+
+[node name="Board" type="Node3D" parent="."]
+
+[node name="Tiles" type="Node3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00915921, 0, -0.00832921)
+script = ExtResource("1_2wl7v")
+tile = ExtResource("2_4bvgx")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.85723, 0.514933, 0, -0.514933, 0.85723, 0, 1.72436, 2.55454)
+current = true
