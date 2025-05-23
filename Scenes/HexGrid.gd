@@ -4,6 +4,7 @@ class_name HexGrid
 @export var tile : PackedScene
 @export var road : PackedScene
 @export var point : PackedScene
+@export var expansion : bool
 
 var tiles : Dictionary[Vector3, HexTile]
 var roads : Dictionary[Vector3, Road]
@@ -15,10 +16,22 @@ var game_state : GameState
 
 var tile_pool : Dictionary[int, int]
 
+var boundaries : Dictionary[String, int]
 var count := 1
 
 func _ready() -> void:
 	game_state = preload("res://Scripts/game_state.tres")
+	if expansion:
+		boundaries.get_or_add("x", 5)
+		boundaries.get_or_add("-z", -4)
+	else: 
+		boundaries.get_or_add("x", 4)
+		boundaries.get_or_add("-z", -3)
+	boundaries.get_or_add("-x", -3)
+	boundaries.get_or_add("-y", -3)
+	boundaries.get_or_add("y", 4)
+	boundaries.get_or_add("z", 4)
+		
 	populate_board()
 	assign_values()
 	
@@ -50,14 +63,13 @@ func get_neighbors(tile: Vector3, playable: bool) -> Array[Vector3]:
 	return neighbors
 	
 func populate_board() -> void:
-	for q in range(-3, 4):
-		for r in range(-3, 4):
-			for s in range(-3, 4): 
+	for q in range(boundaries.get("-x"), boundaries.get("x")):
+		for r in range(boundaries.get("-y"), boundaries.get("y")):
+			for s in range(boundaries.get("-z"), boundaries.get("z")): 
 				if q + r + s == 0:
 					add_tile(Vector3(q, r, s))
 
 func add_tile(coords: Vector3) -> void: 
-	
 	var tile1 : HexTile = tile.instantiate()
 	tile1.hex_coordinates = coords
 	add_child(tile1)
@@ -76,7 +88,7 @@ func add_tile(coords: Vector3) -> void:
 	else: 
 		tile1.set_text("", "")
 		tile1.type = game_state.type.INACTIVE
-		tile1.visible = false
+		#tile1.visible = false
 	
 	for d in directions:
 		var neighbor_tile : Vector3 = coords + d
@@ -122,7 +134,10 @@ func get_ring(coords: Vector3) -> int:
 	return max(abs(coords.x), abs(coords.y), abs(coords.z))
 
 func is_playable_tile(tile : Vector3) -> bool:
-	return abs(tile.x) < 3 and abs(tile.y) < 3 and abs(tile.z) < 3
+	var q = (tile.x < boundaries.get("x") and tile.x > boundaries.get("-x"))
+	var r = (tile.y < boundaries.get("y") and tile.y > boundaries.get("-y"))
+	var s = (tile.z < boundaries.get("z") and tile.z > boundaries.get("-z"))
+	return  q and r and s
 
 func is_neighbouring_tile(a: Vector3, b: Vector3) -> bool: 
 	for d in directions:
