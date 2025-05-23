@@ -29,3 +29,11 @@ func hover_over_tile() -> void:
 				else:
 					collider.type = collider.types.SETTLEMENT
 				collider.player = game_state.active_player
+		elif collider is Road:
+			if Input.is_action_just_pressed("Click"):
+				last_collider = collider
+				if collider.visible:
+					collider.visible = false
+				else:
+					collider.visible = true
+				collider.player = game_state.active_player

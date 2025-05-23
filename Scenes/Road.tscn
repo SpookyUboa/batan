@@ -1,14 +1,50 @@
-[gd_scene load_steps=4 format=3 uid="uid://cui1slqmfh40v"]
+[gd_scene load_steps=10 format=3 uid="uid://cui1slqmfh40v"]
 
 [ext_resource type="Script" uid="uid://byi5qt6sta2qc" path="res://Scenes/road.gd" id="1_b2mj0"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qp187"]
-albedo_color = Color(0.266957, 0.422346, 0.998778, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73g2e"]
+albedo_color = Color(0.188235, 0.247059, 1, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp563"]
+albedo_color = Color(0.813258, 0.813258, 0.813258, 1)
+metallic = 0.49
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tj7ex"]
+albedo_color = Color(1, 0.870588, 0.141176, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5e3s"]
+albedo_color = Color(0.0352941, 0.443137, 0.282353, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx6o5"]
+albedo_color = Color(1, 0.137255, 0.0352941, 1)
+metallic = 0.5
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbsxj"]
+albedo_color = Color(0.278448, 0.139992, 0, 1)
+metallic = 0.5
+metallic_specular = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_b2mj0"]
-size = Vector3(0.5, 0.05, 0.08)
+size = Vector3(0.49, 0.045, 0.09)
 
-[node name="Node3D" type="MeshInstance3D"]
-material_override = SubResource("StandardMaterial3D_qp187")
-mesh = SubResource("BoxMesh_b2mj0")
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b2mj0"]
+
+[node name="Node3D" type="Area3D"]
+visible = false
 script = ExtResource("1_b2mj0")
+color_array = Array[Material]([SubResource("StandardMaterial3D_73g2e"), SubResource("StandardMaterial3D_gp563"), SubResource("StandardMaterial3D_tj7ex"), SubResource("StandardMaterial3D_s5e3s"), SubResource("StandardMaterial3D_cx6o5"), SubResource("StandardMaterial3D_jbsxj")])
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_b2mj0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-8.52372e-09, -0.195, 0, 0.195, -8.52372e-09, 0, 0, 0, 0.195, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_b2mj0")

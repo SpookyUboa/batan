@@ -88,8 +88,7 @@ text = "BROWN"
 [node name="CameraPivot" type="Node3D" parent="."]
 
 [node name="RayPickerCamera" parent="CameraPivot" instance=ExtResource("5_lohlh")]
-transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 13.0258, 0)
-projection = 1
+transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 4.6555, 0)
 size = 8.0
 
 [connection signal="player_button_clicked" from="Control/PlayerButttonContainer" to="Board/Tiles" method="_on_player_buttton_container_player_button_clicked"]
