@@ -37,9 +37,6 @@ tile = ExtResource("2_4bvgx")
 road = ExtResource("3_3mbwn")
 point = ExtResource("4_jwv4s")
 
-[node name="RayPickerCamera" parent="." instance=ExtResource("5_lohlh")]
-transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 3.51618, 0)
-
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
@@ -87,5 +84,12 @@ text = "RED"
 [node name="BrownButton" type="Button" parent="Control/PlayerButttonContainer"]
 layout_mode = 2
 text = "BROWN"
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="RayPickerCamera" parent="CameraPivot" instance=ExtResource("5_lohlh")]
+transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 13.0258, 0)
+projection = 1
+size = 8.0
 
 [connection signal="player_button_clicked" from="Control/PlayerButttonContainer" to="Board/Tiles" method="_on_player_buttton_container_player_button_clicked"]

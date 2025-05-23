@@ -134,9 +134,9 @@ func get_ring(coords: Vector3) -> int:
 	return max(abs(coords.x), abs(coords.y), abs(coords.z))
 
 func is_playable_tile(tile : Vector3) -> bool:
-	var q = (tile.x < boundaries.get("x") and tile.x > boundaries.get("-x"))
-	var r = (tile.y < boundaries.get("y") and tile.y > boundaries.get("-y"))
-	var s = (tile.z < boundaries.get("z") and tile.z > boundaries.get("-z"))
+	var q = (tile.x < boundaries.get("x") and tile.x >= boundaries.get("-x"))
+	var r = (tile.y < boundaries.get("y") and tile.y >= boundaries.get("-y"))
+	var s = (tile.z < boundaries.get("z") and tile.z >= boundaries.get("-z"))
 	return  q and r and s
 
 func is_neighbouring_tile(a: Vector3, b: Vector3) -> bool: 
