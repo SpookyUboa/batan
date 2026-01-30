@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bni0gcueldg07"]
+[gd_scene format=3 uid="uid://bni0gcueldg07"]
 
 [ext_resource type="Script" uid="uid://cqxs5qt5g64hc" path="res://Scenes/point.gd" id="1_gktvc"]
 [ext_resource type="ArrayMesh" uid="uid://b3c8tu5oqahfp" path="res://Models/SettlementMesh.tres" id="2_femo3"]
@@ -36,14 +36,14 @@ metallic_specular = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_evdrn"]
 
-[node name="Node3D" type="Area3D"]
+[node name="Node3D" type="Area3D" unique_id=1280478609]
 collision_mask = 2
 script = ExtResource("1_gktvc")
 mesh_array = Array[Mesh]([ExtResource("3_pylha"), ExtResource("2_femo3"), null])
 color_array = Array[Material]([SubResource("StandardMaterial3D_73g2e"), SubResource("StandardMaterial3D_gp563"), SubResource("StandardMaterial3D_tj7ex"), SubResource("StandardMaterial3D_s5e3s"), SubResource("StandardMaterial3D_cx6o5"), SubResource("StandardMaterial3D_jbsxj")])
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=126830783]
 transform = Transform3D(0.365, 0, 0, 0, 0.365, 0, 0, 0, 0.365, 0, 0, 0)
 shape = SubResource("SphereShape3D_evdrn")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=943304924]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="GameState" load_steps=8 format=3 uid="uid://xn5nloryhrs2"]
+[gd_resource type="Resource" script_class="GameState" format=3 uid="uid://xn5nloryhrs2"]
 
 [ext_resource type="Script" uid="uid://ceijo0bmo0vam" path="res://Scripts/GameState.gd" id="1_73g2e"]
 
