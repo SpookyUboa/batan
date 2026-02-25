@@ -48,7 +48,7 @@ func assign_values() -> void:
 		else:
 			current_direction_index = -1
 		if (is_playable_tile(next_tile) and !processed_tiles.has(next_tile) or current_tile == Vector3.ZERO):
-			tiles.get(current_tile).set_text(game_state.type.keys()[tiles.get(current_tile).type], str(i))
+			tiles.get(current_tile).set_text(game_state.type.keys()[tiles.get(current_tile).type], str(current_tile))
 			processed_tiles.append(current_tile)
 			current_tile = next_tile 
 			i += 1
@@ -75,9 +75,6 @@ func add_tile(coords: Vector3) -> void:
 	add_child(tile1)
 	var tile_position = global_from_cubic(coords)
 	if(get_ring(coords) < 3):
-		print("COUNT: ", count)
-		print(coords)
-		print(rotate_thirty_degrees(coords))
 		count += 1
 	
 	tile1.position = tile_position
@@ -118,6 +115,9 @@ func add_point(tile1: Vector3, tile2: Vector3, tile3: Vector3) -> void:
 		add_child(point1)
 		points.get_or_add(point_position, point1)
 		point1.position = point_position
+		var intersection := Intersection.new()
+		intersection.tiles = [tile1, tile2, tile3]
+		point1.intersection = intersection
 		point1.type = point1.types.EMPTY
 
 func global_from_cubic(coords: Vector3) -> Vector3:

@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://wayqratq774b"]
+[gd_scene format=3 uid="uid://wayqratq774b"]
 
-[ext_resource type="Script" uid="uid://bplwxt0fmew6y" path="res://Scenes/ray_picker_camera.gd" id="1_wh1ui"]
+[ext_resource type="Script" uid="uid://bplwxt0fmew6y" path="res://Scripts/ray_picker_camera.gd" id="1_wh1ui"]
 
-[node name="RayPickerCamera" type="Camera3D"]
+[node name="RayPickerCamera" type="Camera3D" unique_id=71615758]
 current = true
 script = ExtResource("1_wh1ui")
 
-[node name="RayCast3D" type="RayCast3D" parent="."]
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=469319788]
 collide_with_areas = true
 collide_with_bodies = false

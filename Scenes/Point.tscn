@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bni0gcueldg07"]
 
-[ext_resource type="Script" uid="uid://cqxs5qt5g64hc" path="res://Scenes/point.gd" id="1_gktvc"]
+[ext_resource type="Script" uid="uid://cqxs5qt5g64hc" path="res://Scripts/point.gd" id="1_gktvc"]
 [ext_resource type="ArrayMesh" uid="uid://b3c8tu5oqahfp" path="res://Models/SettlementMesh.tres" id="2_femo3"]
 [ext_resource type="ArrayMesh" uid="uid://dlvt3tl0ettma" path="res://Models/CityMesh.tres" id="3_pylha"]
 
@@ -36,6 +36,12 @@ metallic_specular = 0.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_evdrn"]
 
+[sub_resource type="TorusMesh" id="TorusMesh_femo3"]
+inner_radius = 0.158
+outer_radius = 0.215
+rings = 12
+ring_segments = 12
+
 [node name="Node3D" type="Area3D" unique_id=1280478609]
 collision_mask = 2
 script = ExtResource("1_gktvc")
@@ -46,4 +52,8 @@ color_array = Array[Material]([SubResource("StandardMaterial3D_73g2e"), SubResou
 transform = Transform3D(0.365, 0, 0, 0, 0.365, 0, 0, 0, 0.365, 0, 0, 0)
 shape = SubResource("SphereShape3D_evdrn")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=943304924]
+[node name="BuildingMesh" type="MeshInstance3D" parent="." unique_id=943304924]
+
+[node name="HighlightMesh" type="MeshInstance3D" parent="." unique_id=564203087]
+visible = false
+mesh = SubResource("TorusMesh_femo3")

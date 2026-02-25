@@ -1,11 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://2h3cxvwigsrd"]
+[gd_scene format=3 uid="uid://2h3cxvwigsrd"]
 
-[ext_resource type="Script" uid="uid://bukwesh4a37v5" path="res://Scenes/HexGrid.gd" id="1_2wl7v"]
+[ext_resource type="Script" uid="uid://bukwesh4a37v5" path="res://Scripts/HexGrid.gd" id="1_2wl7v"]
 [ext_resource type="PackedScene" uid="uid://dockf64d1dcvb" path="res://Scenes/HexTile.tscn" id="2_4bvgx"]
 [ext_resource type="PackedScene" uid="uid://cui1slqmfh40v" path="res://Scenes/Road.tscn" id="3_3mbwn"]
 [ext_resource type="PackedScene" uid="uid://bni0gcueldg07" path="res://Scenes/Point.tscn" id="4_jwv4s"]
 [ext_resource type="PackedScene" uid="uid://wayqratq774b" path="res://Scenes/ray_picker_camera.tscn" id="5_lohlh"]
-[ext_resource type="Script" uid="uid://c0ilw5d7w8n6r" path="res://Scenes/player_buttton_container.gd" id="6_kilg5"]
+[ext_resource type="Script" uid="uid://c0ilw5d7w8n6r" path="res://Scripts/player_buttton_container.gd" id="6_kilg5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lohlh"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -20,24 +20,24 @@ sky = SubResource("Sky_kilg5")
 tonemap_mode = 2
 glow_enabled = true
 
-[node name="GameScene" type="Node3D"]
+[node name="GameScene" type="Node3D" unique_id=1619091198]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1001857143]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=574833925]
 environment = SubResource("Environment_x6js8")
 
-[node name="Board" type="Node3D" parent="."]
+[node name="Board" type="Node3D" parent="." unique_id=990410515]
 
-[node name="Tiles" type="Node3D" parent="Board"]
+[node name="Tiles" type="Node3D" parent="Board" unique_id=703040783]
 script = ExtResource("1_2wl7v")
 tile = ExtResource("2_4bvgx")
 road = ExtResource("3_3mbwn")
 point = ExtResource("4_jwv4s")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=1472036752]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,7 +45,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerButttonContainer" type="VBoxContainer" parent="Control"]
+[node name="PlayerButttonContainer" type="VBoxContainer" parent="Control" unique_id=1405872097]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -58,36 +58,36 @@ grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("6_kilg5")
 
-[node name="BlueButton" type="Button" parent="Control/PlayerButttonContainer"]
+[node name="BlueButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=560273395]
 layout_mode = 2
 text = "BLUE
 "
 
-[node name="WhiteButton" type="Button" parent="Control/PlayerButttonContainer"]
+[node name="WhiteButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=1627757147]
 layout_mode = 2
 text = "WHITE
 "
 
-[node name="YellowButton" type="Button" parent="Control/PlayerButttonContainer"]
+[node name="YellowButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=4927481]
 layout_mode = 2
 text = "YELLOW"
 
-[node name="GreenButton" type="Button" parent="Control/PlayerButttonContainer"]
+[node name="GreenButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=712052196]
 layout_mode = 2
 text = "GREEN
 "
 
-[node name="RedButton" type="Button" parent="Control/PlayerButttonContainer"]
+[node name="RedButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=253924643]
 layout_mode = 2
 text = "RED"
 
-[node name="BrownButton" type="Button" parent="Control/PlayerButttonContainer"]
+[node name="BrownButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=1891285203]
 layout_mode = 2
 text = "BROWN"
 
-[node name="CameraPivot" type="Node3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=46658141]
 
-[node name="RayPickerCamera" parent="CameraPivot" instance=ExtResource("5_lohlh")]
+[node name="RayPickerCamera" parent="CameraPivot" unique_id=1998784034 instance=ExtResource("5_lohlh")]
 transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 4.6555, 0)
 size = 8.0
 

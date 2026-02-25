@@ -23,6 +23,8 @@ func hover_over_tile() -> void:
 		if collider is Point:
 			if Input.is_action_just_pressed("Click"):
 				last_collider = collider
+				for point in collider.neighboring_points():
+					print(point.tiles)
 				if collider.type in [collider.types.SETTLEMENT, collider.types.EMPTY]:
 					collider.type = collider.types.CITY
 					

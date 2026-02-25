@@ -19,6 +19,14 @@ run/main_scene="uid://2h3cxvwigsrd"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*uid://dyoojbwbho25x"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/event_bus_plugin/plugin.cfg")
+
 [input]
 
 Click={

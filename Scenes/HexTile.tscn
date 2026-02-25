@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dockf64d1dcvb"]
+[gd_scene format=3 uid="uid://dockf64d1dcvb"]
 
 [ext_resource type="Script" uid="uid://bxaohl0o86iqh" path="res://Scripts/HexTile.gd" id="1_y3rtd"]
 [ext_resource type="Texture2D" uid="uid://qm3uqjuar5mj" path="res://Sprites/Desert.png" id="2_1spyd"]
@@ -15,22 +15,22 @@ radial_segments = 6
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7nvip"]
 albedo_color = Color(0.8905, 0.573366, 0.205116, 1)
 
-[node name="Tile" type="CSGMesh3D"]
+[node name="Tile" type="CSGMesh3D" unique_id=1480421302]
 use_collision = true
 mesh = SubResource("CylinderMesh_gjbiy")
 material = SubResource("StandardMaterial3D_7nvip")
 script = ExtResource("1_y3rtd")
 textures = Array[Texture2D]([ExtResource("2_3e4qa"), ExtResource("3_lllv2"), ExtResource("4_1axyw"), ExtResource("5_wkulw"), ExtResource("6_mlnnr"), ExtResource("2_1spyd")])
 
-[node name="ValueLabel" type="Label3D" parent="."]
+[node name="ValueLabel" type="Label3D" parent="." unique_id=309041032]
 transform = Transform3D(0.999773, -0.0147382, 0.0153908, 0.0147646, 0.99989, -0.00160586, -0.0153655, 0.00183271, 0.99988, 0.156386, 0.151503, 0.0942619)
 billboard = 1
 
-[node name="TypeLabel" type="Label3D" parent="."]
+[node name="TypeLabel" type="Label3D" parent="." unique_id=2087334378]
 transform = Transform3D(0.999773, -0.0147382, 0.0153908, 0.0147646, 0.99989, -0.00160586, -0.0153655, 0.00183271, 0.99988, -0.161935, 0.151503, -0.109333)
 billboard = 1
 
-[node name="Sprite3D" type="Sprite3D" parent="."]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=353117374]
 transform = Transform3D(0.144468, 0.0883077, -4.15258e-09, 0, -7.72011e-09, -0.19, -0.0834087, 0.152953, -7.19248e-09, 0, 0.0109014, 0)
 visible = false
 texture = ExtResource("2_1spyd")
