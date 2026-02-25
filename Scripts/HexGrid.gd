@@ -1,5 +1,5 @@
 extends Node3D
-class_name HexGrid
+class_name GameManager
 
 @export var tile : PackedScene
 @export var road : PackedScene
@@ -12,7 +12,7 @@ var points : Dictionary[Vector3, Point]
 var directions := [Vector3(1, -1, 0), Vector3(1, 0, -1), Vector3(0, 1, -1), Vector3(0, -1, 1), Vector3(-1, 1, 0), Vector3(-1, 0, 1)]
 var counter_clockwise_directions := [Vector3(-1, 1, 0), Vector3(0, 1, -1), Vector3(1, 0, -1), Vector3(1, -1, 0), Vector3(0, -1, 1), Vector3(-1, 0, 1)]
 var previous_neighbour : Vector3
-var game_state : GameState
+var game_state
 
 var tile_pool : Dictionary[int, int]
 
@@ -20,7 +20,8 @@ var boundaries : Dictionary[String, int]
 var count := 1
 
 func _ready() -> void:
-	game_state = preload("res://Scripts/game_state.tres")
+	game_state = GameState.new()
+	EventBus.subscribe("player_button_clicked", _on_player_button_clicked)
 	if expansion:
 		boundaries.get_or_add("x", 5)
 		boundaries.get_or_add("-z", -4)
@@ -146,5 +147,5 @@ func is_neighbouring_tile(a: Vector3, b: Vector3) -> bool:
 	return false
 
 
-func _on_player_buttton_container_player_button_clicked(player: int) -> void:
+func _on_player_button_clicked(player: int) -> void:
 	game_state.active_player = player

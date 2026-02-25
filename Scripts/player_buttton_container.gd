@@ -10,5 +10,5 @@ func _ready() -> void:
 			index += 1
 
 func _on_player_button_clicked(player : int):
-	player_button_clicked.emit(player)
+	EventBus.emit("player_button_clicked", player)
 	
