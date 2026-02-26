@@ -6,6 +6,8 @@ class_name GameManager
 @export var point : PackedScene
 @export var expansion : bool
 
+@onready var active_player_label: Label = $"../../Control/TurnManagerUI/TurnStateContainer/ActivePlayerLabel"
+
 var tiles : Dictionary[Vector3, HexTile]
 var roads : Dictionary[Vector3, Road]
 var points : Dictionary[Vector3, Point]
@@ -13,6 +15,7 @@ var directions := [Vector3(1, -1, 0), Vector3(1, 0, -1), Vector3(0, 1, -1), Vect
 var counter_clockwise_directions := [Vector3(-1, 1, 0), Vector3(0, 1, -1), Vector3(1, 0, -1), Vector3(1, -1, 0), Vector3(0, -1, 1), Vector3(-1, 0, 1)]
 var previous_neighbour : Vector3
 var game_state
+var players 
 
 var tile_pool : Dictionary[int, int]
 
@@ -20,8 +23,10 @@ var boundaries : Dictionary[String, int]
 var count := 1
 
 func _ready() -> void:
-	game_state = GameState.new()
+	game_state = preload("res://Scripts/game_state.tres")
+	players = game_state.players.keys()
 	EventBus.subscribe("player_button_clicked", _on_player_button_clicked)
+	EventBus.subscribe("finish_turn_button_clicked", _on_finish_turn_button_clicked)
 	if expansion:
 		boundaries.get_or_add("x", 5)
 		boundaries.get_or_add("-z", -4)
@@ -149,3 +154,12 @@ func is_neighbouring_tile(a: Vector3, b: Vector3) -> bool:
 
 func _on_player_button_clicked(player: int) -> void:
 	game_state.active_player = player
+	active_player_label.text = str("Active player: ", players[player])
+	
+func _on_finish_turn_button_clicked(result: bool) -> void: 
+	var active_player = game_state.active_player
+	active_player = active_player + 1
+	if active_player >= players.size():
+		active_player = 0
+	game_state.active_player = active_player
+	active_player_label.text = str("Active player: ", players[active_player])

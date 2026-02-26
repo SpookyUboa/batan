@@ -3,7 +3,7 @@ class_name GameState
 
 enum type {HILLS, PASTURE, FOREST, MOUNTAINS, FIELD, DESERT, INACTIVE}
 enum resource {BRICK, WOOL, LUMBER, ORE, GRAIN}
-enum player {BLUE, WHITE, YELLOW, GREEN, RED, BROWN}
+enum players {BLUE, WHITE, YELLOW, GREEN, RED, BROWN}
 
 @export var player_colors : Array[Material]
 var active_player := 0

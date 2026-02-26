@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://2h3cxvwigsrd"]
 
-[ext_resource type="Script" uid="uid://bukwesh4a37v5" path="res://Scripts/HexGrid.gd" id="1_2wl7v"]
+[ext_resource type="Script" uid="uid://bukwesh4a37v5" path="res://Scripts/GameManager.gd" id="1_2wl7v"]
 [ext_resource type="PackedScene" uid="uid://dockf64d1dcvb" path="res://Scenes/HexTile.tscn" id="2_4bvgx"]
 [ext_resource type="PackedScene" uid="uid://cui1slqmfh40v" path="res://Scenes/Road.tscn" id="3_3mbwn"]
 [ext_resource type="PackedScene" uid="uid://bni0gcueldg07" path="res://Scenes/Point.tscn" id="4_jwv4s"]
+[ext_resource type="Script" uid="uid://dsm5xrgp0f3ji" path="res://Scenes/turn_state_container.gd" id="5_lg2j6"]
 [ext_resource type="PackedScene" uid="uid://wayqratq774b" path="res://Scenes/ray_picker_camera.tscn" id="5_lohlh"]
 [ext_resource type="Script" uid="uid://c0ilw5d7w8n6r" path="res://Scripts/player_buttton_container.gd" id="6_kilg5"]
+[ext_resource type="Script" uid="uid://p7104tuqxbgh" path="res://Scenes/finish_turn_button.gd" id="6_y30xb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lohlh"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -20,6 +22,23 @@ sky = SubResource("Sky_kilg5")
 tonemap_mode = 2
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kilg5"]
+albedo_color = Color(0.13725491, 0.13725491, 0.53333336, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_x6js8"]
+material = SubResource("StandardMaterial3D_kilg5")
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6js8"]
+albedo_color = Color(1, 0.39607844, 0.08627451, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kilg5"]
+material = SubResource("StandardMaterial3D_x6js8")
+top_radius = 2.28
+bottom_radius = 2.28
+height = 0.003
+radial_segments = 6
+
 [node name="GameScene" type="Node3D" unique_id=1619091198]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1001857143]
@@ -32,10 +51,18 @@ environment = SubResource("Environment_x6js8")
 [node name="Board" type="Node3D" parent="." unique_id=990410515]
 
 [node name="Tiles" type="Node3D" parent="Board" unique_id=703040783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 script = ExtResource("1_2wl7v")
 tile = ExtResource("2_4bvgx")
 road = ExtResource("3_3mbwn")
 point = ExtResource("4_jwv4s")
+
+[node name="Sea" type="MeshInstance3D" parent="Board" unique_id=757027862]
+mesh = SubResource("PlaneMesh_x6js8")
+
+[node name="BoardFloor" type="MeshInstance3D" parent="Board" unique_id=1713440602]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0, 0)
+mesh = SubResource("CylinderMesh_kilg5")
 
 [node name="Control" type="Control" parent="." unique_id=1472036752]
 layout_mode = 3
@@ -45,43 +72,61 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerButttonContainer" type="VBoxContainer" parent="Control" unique_id=1405872097]
+[node name="TurnManagerUI" type="HBoxContainer" parent="Control" unique_id=410307876]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -72.0
-offset_top = -206.0
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="TurnStateContainer" type="VBoxContainer" parent="Control/TurnManagerUI" unique_id=1201691705]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+script = ExtResource("5_lg2j6")
+
+[node name="ActivePlayerLabel" type="Label" parent="Control/TurnManagerUI/TurnStateContainer" unique_id=1778716672]
+layout_mode = 2
+text = "No active player"
+horizontal_alignment = 1
+
+[node name="FinishTurn" type="Button" parent="Control/TurnManagerUI/TurnStateContainer" unique_id=463124822]
+layout_mode = 2
+text = "FINISH TURN"
+script = ExtResource("6_y30xb")
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerButtonContainer" type="VBoxContainer" parent="Control/TurnManagerUI" unique_id=1405872097]
+layout_mode = 2
+size_flags_vertical = 8
 script = ExtResource("6_kilg5")
 
-[node name="BlueButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=560273395]
+[node name="BlueButton" type="Button" parent="Control/TurnManagerUI/PlayerButtonContainer" unique_id=560273395]
 layout_mode = 2
 text = "BLUE
 "
 
-[node name="WhiteButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=1627757147]
+[node name="WhiteButton" type="Button" parent="Control/TurnManagerUI/PlayerButtonContainer" unique_id=1627757147]
 layout_mode = 2
 text = "WHITE
 "
 
-[node name="YellowButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=4927481]
+[node name="YellowButton" type="Button" parent="Control/TurnManagerUI/PlayerButtonContainer" unique_id=4927481]
 layout_mode = 2
 text = "YELLOW"
 
-[node name="GreenButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=712052196]
+[node name="GreenButton" type="Button" parent="Control/TurnManagerUI/PlayerButtonContainer" unique_id=712052196]
 layout_mode = 2
 text = "GREEN
 "
 
-[node name="RedButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=253924643]
+[node name="RedButton" type="Button" parent="Control/TurnManagerUI/PlayerButtonContainer" unique_id=253924643]
 layout_mode = 2
 text = "RED"
 
-[node name="BrownButton" type="Button" parent="Control/PlayerButttonContainer" unique_id=1891285203]
+[node name="BrownButton" type="Button" parent="Control/TurnManagerUI/PlayerButtonContainer" unique_id=1891285203]
 layout_mode = 2
 text = "BROWN"
 
@@ -89,6 +134,7 @@ text = "BROWN"
 
 [node name="RayPickerCamera" parent="CameraPivot" unique_id=1998784034 instance=ExtResource("5_lohlh")]
 transform = Transform3D(1, 0, 0, 0, 1.19249e-08, 1, 0, -1, 1.19249e-08, 0, 4.6555, 0)
+projection = 0
 size = 8.0
 
-[connection signal="player_button_clicked" from="Control/PlayerButttonContainer" to="Board/Tiles" method="_on_player_buttton_container_player_button_clicked"]
+[connection signal="player_button_clicked" from="Control/TurnManagerUI/PlayerButtonContainer" to="Board/Tiles" method="_on_player_buttton_container_player_button_clicked"]
