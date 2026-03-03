@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://x0m3ui54ty57"]
+
+[ext_resource type="Script" uid="uid://roovbn22j4hm" path="res://Scripts/ValueChip.gd" id="1_wk31p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wk31p"]
+albedo_color = Color(1, 0.73333335, 0.56078434, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wk31p"]
+material = SubResource("StandardMaterial3D_wk31p")
+
+[node name="ValueChip" type="Node3D" unique_id=726881665]
+script = ExtResource("1_wk31p")
+
+[node name="ValueLabel" type="Label3D" parent="." unique_id=663504582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08056557, 0)
+billboard = 1
+text = "VALUE"
+
+[node name="ChipMesh" type="MeshInstance3D" parent="." unique_id=666836462]
+transform = Transform3D(0.32903475, 0, 0, 0, 0.012760695, 0, 0, 0, 0.32903475, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wk31p")

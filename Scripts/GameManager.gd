@@ -4,6 +4,7 @@ class_name GameManager
 @export var tile : PackedScene
 @export var road : PackedScene
 @export var point : PackedScene
+@export var value_chip : PackedScene
 @export var expansion : bool
 
 @onready var active_player_label: Label = $"../../Control/TurnManagerUI/TurnStateContainer/ActivePlayerLabel"
@@ -14,13 +15,34 @@ var points : Dictionary[Vector3, Point]
 var directions := [Vector3(1, -1, 0), Vector3(1, 0, -1), Vector3(0, 1, -1), Vector3(0, -1, 1), Vector3(-1, 1, 0), Vector3(-1, 0, 1)]
 var counter_clockwise_directions := [Vector3(-1, 1, 0), Vector3(0, 1, -1), Vector3(1, 0, -1), Vector3(1, -1, 0), Vector3(0, -1, 1), Vector3(-1, 0, 1)]
 var previous_neighbour : Vector3
+var abcd = "ABCDEFGHIJKLMNOPQR"
+var tile_values := {
+	"A" : 5,
+	"B" : 2,
+	"C" : 6,
+	"D" : 3,
+	"E" : 8,
+	"F" : 10,
+	"G" : 9,
+	"H" : 12,
+	"I" : 11,
+	"J" : 4,
+	"K" : 8,
+	"L" : 10,
+	"M" : 9,
+	"N" : 4,
+	"O" : 5,
+	"P" : 6,
+	"Q" : 3,
+	"R" : 11,
+}
 var game_state
 var players 
 
 var tile_pool : Dictionary[int, int]
 
 var boundaries : Dictionary[String, int]
-var count := 1
+var count := 0
 
 func _ready() -> void:
 	game_state = preload("res://Scripts/game_state.tres")
@@ -47,17 +69,19 @@ func assign_values() -> void:
 	var next_tile : Vector3
 	var processed_tiles : Array[Vector3] = []
 	var current_direction_index := 0
-	var i := 1
-	while  i <= 19:
+	var i : int = 0
+	while  i < 18:
 		if current_direction_index < counter_clockwise_directions.size():
 			next_tile = current_tile + counter_clockwise_directions[current_direction_index]
 		else:
 			current_direction_index = -1
 		if (is_playable_tile(next_tile) and !processed_tiles.has(next_tile) or current_tile == Vector3.ZERO):
-			tiles.get(current_tile).set_text(game_state.type.keys()[tiles.get(current_tile).type], str(current_tile))
+			if tiles.get(current_tile).type != 5:
+				set_value_chip(current_tile, i)
+				i += 1
 			processed_tiles.append(current_tile)
 			current_tile = next_tile 
-			i += 1
+			
 		else:
 			current_direction_index += 1
 
@@ -80,18 +104,13 @@ func add_tile(coords: Vector3) -> void:
 	tile1.hex_coordinates = coords
 	add_child(tile1)
 	var tile_position = global_from_cubic(coords)
-	if(get_ring(coords) < 3):
-		count += 1
+		
 	
 	tile1.position = tile_position
 	tiles.get_or_add(coords, tile1)
 	if get_ring(coords) < 3:
 		tile1.type = game_state.pick_tile()
 		tile1.set_type(tile1.type)
-	else: 
-		tile1.set_text("", "")
-		tile1.type = game_state.type.INACTIVE
-		#tile1.visible = false
 	
 	for d in directions:
 		var neighbor_tile : Vector3 = coords + d
@@ -102,6 +121,13 @@ func add_tile(coords: Vector3) -> void:
 				if is_neighbouring_tile(neighbor_tile, other_neighbor) and tiles.get(other_neighbor):
 					add_point(coords, neighbor_tile, other_neighbor)
 					
+func set_value_chip(coords: Vector3, value: int) -> void:
+	print(str("ADDING VALUE:", tile_values.get(abcd[value])), " = ", abcd[value])
+	var chip : ValueChip = value_chip.instantiate()
+	add_child(chip)
+	chip.position =  global_from_cubic(coords)
+	chip.set_value(tile_values.get(abcd[value]))
+
 func add_road(coordinates: Vector3, direction: Vector3, tile_position: Vector3) -> void: 
 	var neighbour = coordinates + direction
 	var auxTile = tiles.get(neighbour)

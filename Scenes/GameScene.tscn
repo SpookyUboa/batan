@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bni0gcueldg07" path="res://Scenes/Point.tscn" id="4_jwv4s"]
 [ext_resource type="Script" uid="uid://dsm5xrgp0f3ji" path="res://Scenes/turn_state_container.gd" id="5_lg2j6"]
 [ext_resource type="PackedScene" uid="uid://wayqratq774b" path="res://Scenes/ray_picker_camera.tscn" id="5_lohlh"]
+[ext_resource type="PackedScene" uid="uid://x0m3ui54ty57" path="res://Scenes/ValueChip.tscn" id="5_y30xb"]
 [ext_resource type="Script" uid="uid://c0ilw5d7w8n6r" path="res://Scripts/player_buttton_container.gd" id="6_kilg5"]
 [ext_resource type="Script" uid="uid://p7104tuqxbgh" path="res://Scenes/finish_turn_button.gd" id="6_y30xb"]
 
@@ -56,6 +57,7 @@ script = ExtResource("1_2wl7v")
 tile = ExtResource("2_4bvgx")
 road = ExtResource("3_3mbwn")
 point = ExtResource("4_jwv4s")
+value_chip = ExtResource("5_y30xb")
 
 [node name="Sea" type="MeshInstance3D" parent="Board" unique_id=757027862]
 mesh = SubResource("PlaneMesh_x6js8")
